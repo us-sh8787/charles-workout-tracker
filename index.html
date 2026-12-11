@@ -43,7 +43,14 @@ const PROGRAM = {
   name: "Lean Mode",
   subtitle: "3-Day Full Body + Cardio",
   days: {
-    A: { title: "Day A", focus: "Full Body · Legs, Chest, Back", exercises: [
+    A: { title: "Day A", warmup: [
+      { name:"Bike", detail:"2–3 min, easy" },
+      { name:"Leg swings + hip stretch", detail:"10 swings per leg, quick hip flexor stretch" },
+      { name:"Bodyweight squats", detail:"10" },
+      { name:"Push-ups", detail:"10 (knees are fine)" },
+      { name:"Band pull-aparts", detail:"15" },
+      { name:"Warm-up sets", detail:"1–2 light sets of Leg Press" }
+    ], focus: "Full Body · Legs, Chest, Back", exercises: [
       { name:"Leg Press", sets:3, reps:"8–10", rest:90, notes:"Feet shoulder-width. Control the way down, don't lock the knees at the top." },
       { name:"DB Bench Press", sets:3, reps:"8–10", rest:90, notes:"Shoulder blades pinched, lower to chest level, press up." },
       { name:"Chest-Supported Row", sets:3, reps:"10–12", rest:90, notes:"Chest on an incline bench, pull DBs toward hips, squeeze.", alt:"Machine row" },
@@ -52,7 +59,14 @@ const PROGRAM = {
       { cb:true, name:"DB Lateral Raise", sets:2, reps:"12–15", rest:45, group:"Superset B", notes:"Light weight, lead with elbows, stop at shoulder height.", alt:"Cable lateral raise" },
       { cb:true, name:"DB Curl", sets:2, reps:"12–15", rest:45, group:"Superset B", notes:"Elbows pinned, no swinging.", alt:"Cable curl" }
     ]},
-    B: { title: "Day B", focus: "Full Body · Squat, Pull, Incline", exercises: [
+    B: { title: "Day B", warmup: [
+      { name:"Treadmill walk", detail:"2–3 min, brisk" },
+      { name:"Stationary lunges", detail:"5 per leg, bodyweight" },
+      { name:"Arm circles + chest stretch", detail:"~30 sec each" },
+      { name:"Light lat pulldown", detail:"15 easy reps" },
+      { name:"Push-ups", detail:"10" },
+      { name:"Warm-up sets", detail:"1–2 light sets of Goblet Squat" }
+    ], focus: "Full Body · Squat, Pull, Incline", exercises: [
       { name:"Goblet Squat", sets:3, reps:"8–12", rest:90, notes:"Hold DB at chest, sit between the heels, chest up.", alt:"Hack squat (once comfortable)" },
       { name:"Lat Pulldown", sets:3, reps:"8–12", rest:90, notes:"Pull to upper chest, elbows down and back." },
       { name:"Incline DB Press", sets:3, reps:"8–12", rest:90, notes:"Bench ~30–45°. Control the bottom." },
@@ -61,7 +75,14 @@ const PROGRAM = {
       { cb:true, name:"Face Pull", sets:3, reps:"15", rest:0, group:"Cable Finisher · 2–3 rounds", notes:"Rope at face height, pull to forehead, thumbs back." },
       { cb:true, name:"Pallof Press", sets:3, reps:"10/side", rest:60, group:"Cable Finisher · 2–3 rounds", notes:"Stand sideways to the cable, press straight out, DON'T let it twist you.", alt:"Cable woodchop (high to low, rotate through hips)" }
     ]},
-    C: { title: "Day C", focus: "Full Body · Hinge, Shoulders, Arms", exercises: [
+    C: { title: "Day C", warmup: [
+      { name:"Bike or treadmill", detail:"2–3 min, easy" },
+      { name:"Bodyweight good mornings", detail:"10 (hands on hips, push hips back)" },
+      { name:"Hamstring + hip stretch", detail:"~30 sec per side" },
+      { name:"Light face pulls", detail:"15" },
+      { name:"Push-ups", detail:"10" },
+      { name:"Warm-up sets", detail:"1–2 light sets of Smith RDL" }
+    ], focus: "Full Body · Hinge, Shoulders, Arms", exercises: [
       { name:"Smith Machine RDL", sets:3, reps:"8–10", rest:90, notes:"Bar close to legs, hips back, stop mid-shin." },
       { name:"Seated DB Shoulder Press", sets:3, reps:"8–10", rest:90, notes:"Back on the pad, press straight up, control down." },
       { name:"Seated Cable Row", sets:3, reps:"10–12", rest:90, notes:"Chest tall, pull to belly button, squeeze." },
@@ -71,7 +92,12 @@ const PROGRAM = {
       { cb:true, name:"Leg Extension", sets:2, reps:"12–15", rest:60, notes:"Squeeze at the top for 1 sec." },
       { cb:true, name:"Racked DB March", sets:3, reps:"30–45", unit:"sec", rest:60, notes:"DBs at shoulders, stand tall, march in place slowly. Log seconds.", alt:"Farmer hold (heavy DBs at sides), or patio carry laps if there's a clear path" }
     ]},
-    D: { title: "Day 4", focus: "Optional · 5-Min AMRAP Pump", optional:true, amrap:true, exercises: [
+    D: { title: "Day 4", warmup: [
+      { name:"Bike", detail:"3 min, easy" },
+      { name:"Bodyweight walking lunges", detail:"5 per leg" },
+      { name:"Push-ups", detail:"10" },
+      { name:"Band pull-aparts", detail:"15" }
+    ], focus: "Optional · 5-Min AMRAP Pump", optional:true, amrap:true, exercises: [
       { name:"DB Walking Lunges", amrap:true, notes:"Start with bodyweight or light DBs. 5 min of these is brutal." },
       { name:"Flat DB Bench", amrap:true },
       { name:"Lat Pulldown", amrap:true },
@@ -277,7 +303,8 @@ function startWorkout(key){
       };
     }),
     finisher: { type:null, minutes:'' },
-    warmup: PROGRAM.warmup.map(()=>false)
+    warmupList: d.warmup || PROGRAM.warmup,
+    warmup: (d.warmup || PROGRAM.warmup).map(()=>false)
   };
   saveC(); window.scrollTo(0,0); render();
 }
@@ -376,12 +403,13 @@ function renderFinisher(){
 
 function renderWarmup(){
   const c = state.current; if (!c.warmup) return '';
+  const list = c.warmupList || PROGRAM.warmup;
   const n = c.warmup.filter(Boolean).length;
   return `
-  <details class="bg-white rounded-2xl shadow-sm" ${n<PROGRAM.warmup.length?'open':''}>
-    <summary class="p-4 font-black cursor-pointer flex justify-between">🔥 Warm-up <span class="text-sm font-bold ${n===PROGRAM.warmup.length?'text-emerald-600':'text-slate-400'}">${n}/${PROGRAM.warmup.length}${n===PROGRAM.warmup.length?' ✓':''}</span></summary>
+  <details class="bg-white rounded-2xl shadow-sm" ${n<list.length?'open':''}>
+    <summary class="p-4 font-black cursor-pointer flex justify-between">🔥 Warm-up <span class="text-sm font-bold ${n===list.length?'text-emerald-600':'text-slate-400'}">${n}/${list.length}${n===list.length?' ✓':''}</span></summary>
     <div class="px-4 pb-4 space-y-2">
-      ${PROGRAM.warmup.map((w,k)=>`
+      ${list.map((w,k)=>`
       <button onclick="toggleWarm(${k})" class="w-full flex items-center gap-3 text-left p-2 rounded-xl ${c.warmup[k]?'bg-emerald-50':''}">
         <span class="w-6 h-6 rounded-lg border-2 flex items-center justify-center text-xs font-black ${c.warmup[k]?'bg-emerald-500 border-emerald-500 text-white':'border-slate-300'}">${c.warmup[k]?'✓':''}</span>
         <span><span class="text-sm font-bold ${c.warmup[k]?'line-through text-slate-400':''}">${w.name}</span><br><span class="text-xs text-slate-500">${w.detail}</span></span>
