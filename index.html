@@ -48,18 +48,18 @@ const PROGRAM = {
       { name:"DB Bench Press", sets:3, reps:"8–10", rest:90, notes:"Shoulder blades pinched, lower to chest level, press up." },
       { name:"Chest-Supported Row", sets:3, reps:"10–12", rest:90, notes:"Chest on an incline bench, pull DBs toward hips, squeeze.", alt:"Machine row" },
       { name:"DB RDL", sets:3, reps:"10", rest:60, group:"Superset A", notes:"DBs slide down the thighs, push hips BACK, stop mid-shin, flat back." },
-      { name:"Plank", sets:3, reps:"30–45", unit:"sec", rest:60, group:"Superset A", notes:"Squeeze glutes, ribs down. Log seconds." },
-      { name:"DB Lateral Raise", sets:2, reps:"12–15", rest:45, group:"Superset B", notes:"Light weight, lead with elbows, stop at shoulder height.", alt:"Cable lateral raise" },
-      { name:"DB Curl", sets:2, reps:"12–15", rest:45, group:"Superset B", notes:"Elbows pinned, no swinging.", alt:"Cable curl" }
+      { cb:true, name:"Plank", sets:3, reps:"30–45", unit:"sec", rest:60, group:"Superset A", notes:"Squeeze glutes, ribs down. Log seconds." },
+      { cb:true, name:"DB Lateral Raise", sets:2, reps:"12–15", rest:45, group:"Superset B", notes:"Light weight, lead with elbows, stop at shoulder height.", alt:"Cable lateral raise" },
+      { cb:true, name:"DB Curl", sets:2, reps:"12–15", rest:45, group:"Superset B", notes:"Elbows pinned, no swinging.", alt:"Cable curl" }
     ]},
     B: { title: "Day B", focus: "Full Body · Squat, Pull, Incline", exercises: [
       { name:"Goblet Squat", sets:3, reps:"8–12", rest:90, notes:"Hold DB at chest, sit between the heels, chest up.", alt:"Hack squat (once comfortable)" },
       { name:"Lat Pulldown", sets:3, reps:"8–12", rest:90, notes:"Pull to upper chest, elbows down and back." },
       { name:"Incline DB Press", sets:3, reps:"8–12", rest:90, notes:"Bench ~30–45°. Control the bottom." },
       { name:"Seated Leg Curl", sets:3, reps:"10–12", rest:60, notes:"Slow on the way back up." },
-      { name:"Rope Pushdown", sets:3, reps:"12–15", rest:0, group:"Cable Finisher · 2–3 rounds", notes:"All at one cable stack. Go straight through, rest 60s after each round.", roundRest:60 },
-      { name:"Face Pull", sets:3, reps:"15", rest:0, group:"Cable Finisher · 2–3 rounds", notes:"Rope at face height, pull to forehead, thumbs back." },
-      { name:"Pallof Press", sets:3, reps:"10/side", rest:60, group:"Cable Finisher · 2–3 rounds", notes:"Stand sideways to the cable, press straight out, DON'T let it twist you.", alt:"Cable woodchop (high to low, rotate through hips)" }
+      { cb:true, name:"Rope Pushdown", sets:3, reps:"12–15", rest:0, group:"Cable Finisher · 2–3 rounds", notes:"All at one cable stack. Go straight through, rest 60s after each round.", roundRest:60 },
+      { cb:true, name:"Face Pull", sets:3, reps:"15", rest:0, group:"Cable Finisher · 2–3 rounds", notes:"Rope at face height, pull to forehead, thumbs back." },
+      { cb:true, name:"Pallof Press", sets:3, reps:"10/side", rest:60, group:"Cable Finisher · 2–3 rounds", notes:"Stand sideways to the cable, press straight out, DON'T let it twist you.", alt:"Cable woodchop (high to low, rotate through hips)" }
     ]},
     C: { title: "Day C", focus: "Full Body · Hinge, Shoulders, Arms", exercises: [
       { name:"Smith Machine RDL", sets:3, reps:"8–10", rest:90, notes:"Bar close to legs, hips back, stop mid-shin." },
@@ -67,9 +67,9 @@ const PROGRAM = {
       { name:"Seated Cable Row", sets:3, reps:"10–12", rest:90, notes:"Chest tall, pull to belly button, squeeze." },
       { name:"Dips", sets:3, reps:"near failure", rest:90, notes:"Slight forward lean. On the assisted machine, log assist as a negative (e.g. -40).", alt:"Assisted dip machine" },
       { name:"DB Reverse Lunge", sets:2, reps:"10/leg", rest:60, group:"Superset A", notes:"Step back, drop the knee, drive through the front heel." },
-      { name:"Hammer Curl", sets:2, reps:"12", rest:60, group:"Superset A", notes:"Palms facing in, elbows still." },
-      { name:"Leg Extension", sets:2, reps:"12–15", rest:60, notes:"Squeeze at the top for 1 sec." },
-      { name:"Racked DB March", sets:3, reps:"30–45", unit:"sec", rest:60, notes:"DBs at shoulders, stand tall, march in place slowly. Log seconds.", alt:"Farmer hold (heavy DBs at sides), or patio carry laps if there's a clear path" }
+      { cb:true, name:"Hammer Curl", sets:2, reps:"12", rest:60, group:"Superset A", notes:"Palms facing in, elbows still." },
+      { cb:true, name:"Leg Extension", sets:2, reps:"12–15", rest:60, notes:"Squeeze at the top for 1 sec." },
+      { cb:true, name:"Racked DB March", sets:3, reps:"30–45", unit:"sec", rest:60, notes:"DBs at shoulders, stand tall, march in place slowly. Log seconds.", alt:"Farmer hold (heavy DBs at sides), or patio carry laps if there's a clear path" }
     ]},
     D: { title: "Day 4", focus: "Optional · 5-Min AMRAP Pump", optional:true, amrap:true, exercises: [
       { name:"DB Walking Lunges", amrap:true, notes:"Start with bodyweight or light DBs. 5 min of these is brutal." },
@@ -81,6 +81,14 @@ const PROGRAM = {
       { name:"Rope Pushdown", amrap:true, notes:"Optional, if you've got time." }
     ]}
   },
+  warmup: [
+    { name:"Bike or treadmill", detail:"2–3 min, easy" },
+    { name:"Quick stretch", detail:"Arm circles, hips, chest, hamstrings · ~1 min" },
+    { name:"Stationary lunges", detail:"5 per leg, bodyweight" },
+    { name:"Push-ups", detail:"10 (knees are fine)" },
+    { name:"Band pull-aparts or light face pulls", detail:"15" },
+    { name:"Warm-up sets", detail:"1–2 light sets of your first lift" }
+  ],
   finishers: [
     { id:"bike",   icon:"🔥", name:"Fan Bike Sprints", detail:"30s ALL OUT / 90s barely pedaling · 8–10 rounds", mins:18 },
     { id:"incline",icon:"⛰️", name:"Incline Walk",     detail:"15–20 min @ incline 10, as fast as you can without jogging", mins:18 },
@@ -90,15 +98,17 @@ const PROGRAM = {
 };
 
 /* ================= STORAGE ================= */
-const KEY_W = 'leanmode_workouts', KEY_C = 'leanmode_current';
+const KEY_W = 'leanmode_workouts', KEY_C = 'leanmode_current', KEY_H = 'leanmode_habits';
+const DEFAULT_HABITS = ["💧 Drink 100oz water","🥩 Hit protein goal","🚶 8,000+ steps","😴 7+ hours sleep"].map(n=>({name:n, done:[]}));
 const store = {
   get(k){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch { return null; } },
   set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
   del(k){ try { localStorage.removeItem(k); } catch {} }
 };
 
-let state = { view:'home', workouts: store.get(KEY_W) || [], current: store.get(KEY_C) };
+let state = { view:'home', workouts: store.get(KEY_W) || [], current: store.get(KEY_C), habits: store.get(KEY_H) || DEFAULT_HABITS };
 const saveW = () => store.set(KEY_W, state.workouts);
+const saveH = () => store.set(KEY_H, state.habits);
 const saveC = () => state.current ? store.set(KEY_C, state.current) : store.del(KEY_C);
 
 /* ================= DATE HELPERS ================= */
@@ -124,7 +134,7 @@ function weekSummary(weekStart){
 function render(){
   const app = document.getElementById('app');
   if (state.current) { app.innerHTML = renderActive(); return; }
-  app.innerHTML = renderHeader() + renderTabs() + (state.view==='home' ? renderHome() : renderStats());
+  app.innerHTML = renderHeader() + renderTabs() + (state.view==='home' ? renderHome() : state.view==='habits' ? renderHabits() : renderStats());
 }
 
 function renderHeader(){
@@ -138,7 +148,7 @@ function renderHeader(){
 
 function renderTabs(){
   const t = (id,label) => `<button onclick="go('${id}')" class="flex-1 py-3 text-sm font-bold ${state.view===id?'text-orange-600 border-b-2 border-orange-600':'text-slate-500'}">${label}</button>`;
-  return `<div class="bg-white sticky top-0 z-20 flex border-b shadow-sm">${t('home','🏋️ Train')}${t('stats','📊 Stats')}</div>`;
+  return `<div class="bg-white sticky top-0 z-20 flex border-b shadow-sm">${t('home','🏋️ Train')}${t('habits','✓ Habits')}${t('stats','📊 Stats')}</div>`;
 }
 
 function meter(label, val, target, sub){
@@ -261,12 +271,13 @@ function startWorkout(key){
       const n = t.amrap ? 1 : t.sets;
       return {
         name:t.name, group:t.group||'', reps:t.reps||'', unit:t.unit||'reps', rest:t.rest||0,
-        notes:t.notes||'', alt:t.alt||'', amrap:!!t.amrap,
+        notes:t.notes||'', alt:t.alt||'', amrap:!!t.amrap, cb:!!t.cb,
         sets: Array.from({length:n}, (_,i)=>({ w: last && last[i] ? last[i].w : '', r:'', ph: last && last[i] ? last[i].r : '', done:false })),
         note:''
       };
     }),
-    finisher: { type:null, minutes:'' }
+    finisher: { type:null, minutes:'' },
+    warmup: PROGRAM.warmup.map(()=>false)
   };
   saveC(); window.scrollTo(0,0); render();
 }
@@ -289,6 +300,7 @@ function renderActive(){
   <div class="p-4 space-y-3">
     ${d.amrap?`<div class="bg-orange-50 border border-orange-200 rounded-2xl p-4 text-sm text-orange-900">
       <b>How it works:</b> Light weight you could do ~20 times. Hit <b>Start 5:00</b> and do as many reps as possible, resting mid-set when you need to. Log total reps, rest 60–90s, next station. Beat your total next time.</div>`:''}
+    ${renderWarmup()}
     ${cards}
     ${renderFinisher()}
     <button onclick="finishWorkout()" class="w-full bg-emerald-600 text-white py-4 rounded-2xl font-black text-lg">Finish Workout ✓</button>
@@ -312,6 +324,11 @@ function renderExercise(ex,i){
     ${ex.notes?`<div class="text-xs text-slate-600 bg-slate-50 rounded-lg p-2 mt-2">💡 ${ex.notes}</div>`:''}
     ${ex.alt?`<div class="text-xs text-sky-700 bg-sky-50 rounded-lg p-2 mt-2">↔️ Alt: ${ex.alt}</div>`:''}
     ${lastTxt?`<div class="text-xs text-slate-500 mt-2"><b>Last time:</b> ${lastTxt}</div>`:''}
+    ${ex.cb ? `
+    <div class="flex flex-wrap gap-2 mt-3">
+      ${ex.sets.map((s,j)=>`<button onclick="toggleDone(${i},${j})" class="px-4 py-2 rounded-xl text-sm font-black border-2 ${s.done?'bg-emerald-500 border-emerald-500 text-white':'bg-white border-slate-200 text-slate-500'}">${s.done?'✓ ':''}Set ${j+1}</button>`).join('')}
+      <button onclick="addSet(${i})" class="px-3 py-2 rounded-xl text-sm font-bold text-orange-600 border-2 border-dashed border-orange-200">+</button>
+    </div>` : `
     <div class="space-y-2 mt-3">
       ${ex.sets.map((s,j)=>`
       <div class="flex items-center gap-2 border rounded-xl p-2 ${s.done?'set-done':'border-slate-200'}">
@@ -327,7 +344,7 @@ function renderExercise(ex,i){
     </div>
     <div class="flex gap-3 mt-2">
       ${ex.amrap?'':`<button onclick="addSet(${i})" class="text-orange-600 text-sm font-bold">+ Add set</button>`}
-    </div>
+    </div>`}
     <textarea oninput="updNote(${i},this.value)" rows="1" placeholder="Notes: how it felt, machine settings…" class="w-full border border-slate-200 rounded-lg px-2 py-1.5 mt-2 text-sm resize-none">${ex.note||''}</textarea>
   </div>`;
 }
@@ -356,6 +373,57 @@ function renderFinisher(){
       </div>`:''}
   </div>`;
 }
+
+function renderWarmup(){
+  const c = state.current; if (!c.warmup) return '';
+  const n = c.warmup.filter(Boolean).length;
+  return `
+  <details class="bg-white rounded-2xl shadow-sm" ${n<PROGRAM.warmup.length?'open':''}>
+    <summary class="p-4 font-black cursor-pointer flex justify-between">🔥 Warm-up <span class="text-sm font-bold ${n===PROGRAM.warmup.length?'text-emerald-600':'text-slate-400'}">${n}/${PROGRAM.warmup.length}${n===PROGRAM.warmup.length?' ✓':''}</span></summary>
+    <div class="px-4 pb-4 space-y-2">
+      ${PROGRAM.warmup.map((w,k)=>`
+      <button onclick="toggleWarm(${k})" class="w-full flex items-center gap-3 text-left p-2 rounded-xl ${c.warmup[k]?'bg-emerald-50':''}">
+        <span class="w-6 h-6 rounded-lg border-2 flex items-center justify-center text-xs font-black ${c.warmup[k]?'bg-emerald-500 border-emerald-500 text-white':'border-slate-300'}">${c.warmup[k]?'✓':''}</span>
+        <span><span class="text-sm font-bold ${c.warmup[k]?'line-through text-slate-400':''}">${w.name}</span><br><span class="text-xs text-slate-500">${w.detail}</span></span>
+      </button>`).join('')}
+    </div>
+  </details>`;
+}
+function toggleWarm(k){ state.current.warmup[k]=!state.current.warmup[k]; saveC(); render(); }
+
+/* ================= HABITS ================= */
+const todayKey = () => new Date().toDateString();
+function renderHabits(){
+  const t = todayKey();
+  const done = state.habits.filter(h=>h.done.includes(t)).length;
+  const mon = thisMonday();
+  const week = Array.from({length:7},(_,k)=>new Date(mon+k*864e5));
+  return `
+  <div class="p-4 space-y-3">
+    <div class="flex justify-between items-center">
+      <div><h2 class="font-black text-lg">Daily Habits</h2><div class="text-sm text-slate-500">${done}/${state.habits.length} done today</div></div>
+      <button onclick="addHabit()" class="bg-accent text-white px-4 py-2 rounded-xl text-sm font-black">+ Add</button>
+    </div>
+    ${state.habits.map((h,i)=>{
+      const on = h.done.includes(t);
+      return `
+      <div class="bg-white rounded-2xl p-4 shadow-sm border-2 ${on?'border-emerald-500':'border-transparent'}">
+        <div class="flex items-center gap-3">
+          <div class="flex-1 font-bold">${h.name}</div>
+          <button onclick="toggleHabit(${i})" class="w-11 h-11 rounded-xl text-lg font-black ${on?'bg-emerald-500 text-white':'bg-slate-100 text-slate-400'}">${on?'✓':'○'}</button>
+          <button onclick="removeHabit(${i})" class="text-slate-300 text-xl px-1">×</button>
+        </div>
+        <div class="flex gap-1.5 mt-3">
+          ${week.map(d=>{ const hit=h.done.includes(d.toDateString()); const isT=d.toDateString()===t;
+            return `<div class="flex-1 text-center"><div class="text-[10px] ${isT?'font-black text-slate-900':'text-slate-400'}">${'MTWTFSS'[(d.getDay()+6)%7]}</div><div class="h-2 rounded-full mt-1 ${hit?'bg-emerald-500':'bg-slate-100'}"></div></div>`;}).join('')}
+        </div>
+      </div>`;}).join('')}
+    ${state.habits.length?'':'<div class="text-center text-slate-500 py-6">No habits yet. Tap + Add.</div>'}
+  </div>`;
+}
+function toggleHabit(i){ const h=state.habits[i], t=todayKey(); const k=h.done.indexOf(t); k>-1?h.done.splice(k,1):h.done.push(t); saveH(); render(); }
+function removeHabit(i){ if(confirm(`Remove "${state.habits[i].name}"?`)){ state.habits.splice(i,1); saveH(); render(); } }
+function addHabit(){ const n=prompt('New habit:'); if(n&&n.trim()){ state.habits.push({name:n.trim(),done:[]}); saveH(); render(); } }
 
 /* ---- active workout actions ---- */
 function upd(i,j,f,v){ state.current.exercises[i].sets[j][f]=v; saveC(); }
@@ -535,7 +603,7 @@ function openHistory(){
           </div>
           ${w.dayKey==='RUN'?`<div class="text-sm mt-1">${w.miles} mi${w.minutes?` in ${w.minutes} min`:''}</div>`:`
           <div class="mt-2 space-y-1">${w.exercises.map(ex=>{
-            const sets=ex.sets.filter(s=>s.w||s.r).map(s=>`${s.w||'BW'}×${s.r||'?'}`).join(', ');
+            const sets= ex.cb ? `✓ ${ex.sets.filter(s=>s.done).length}/${ex.sets.length} sets` : ex.sets.filter(s=>s.w||s.r).map(s=>`${s.w||'BW'}×${s.r||'?'}`).join(', ');
             return `<div class="text-xs"><b>${ex.name}</b> <span class="text-slate-500">${sets||'n/a'}</span>${ex.note?`<div class="text-orange-700 italic">📝 ${ex.note}</div>`:''}</div>`;}).join('')}
             ${w.finisher&&w.finisher.type&&w.finisher.type!=='skip'?`<div class="text-xs font-bold text-orange-600 mt-1">${PROGRAM.finishers.find(f=>f.id===w.finisher.type).icon} ${PROGRAM.finishers.find(f=>f.id===w.finisher.type).name}${w.finisher.minutes?` · ${w.finisher.minutes} min`:''}</div>`:''}
           </div>`}
